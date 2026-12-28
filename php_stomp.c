@@ -26,7 +26,7 @@
 #include "php_stomp.h"
 #include "Zend/zend_smart_str.h"
 
-#define GET_STOMP_OBJECT() ((stomp_object_t*) ((char *)Z_OBJ_P(getThis()) - XtOffsetOf(stomp_object_t, std)))
+#define GET_STOMP_OBJECT() ((stomp_object_t*) ((char *)Z_OBJ_P(getThis()) - offsetof(stomp_object_t, std)))
 #define FETCH_STOMP_RSRC(result, rsrc) do { \
 	result = zend_fetch_resource_ex(rsrc, PHP_STOMP_RES_NAME, le_stomp); \
 } while (0)
@@ -376,7 +376,7 @@ PHP_MINIT_FUNCTION(stomp)
 	stomp_ce_stomp = zend_register_internal_class(&ce );
 	stomp_ce_stomp->create_object = php_stomp_new;
 	memcpy(&stomp_obj_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
-	stomp_obj_handlers.offset = XtOffsetOf(stomp_object_t, std);
+	stomp_obj_handlers.offset = offsetof(stomp_object_t, std);
 
 	/* Register StompFrame class */
 	INIT_CLASS_ENTRY(ce, PHP_STOMP_FRAME_CLASSNAME, stomp_frame_methods);
